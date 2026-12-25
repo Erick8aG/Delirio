@@ -7,6 +7,10 @@ set -e
 
 INSTALL_DIR="/opt/domain-recon"
 BIN_NAME="domain-recon"
+# Se instala en /usr/bin (no /usr/local/bin): sudo en Kali/Debian usa un
+# secure_path fijo que SÍ incluye /usr/bin pero normalmente NO incluye
+# /usr/local/bin, así que "sudo domain-recon" funciona sin tocar /etc/sudoers.
+BIN_DIR="/usr/bin"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "[*] Verificando dependencias del sistema..."
@@ -37,12 +41,15 @@ echo "[*] Instalando dependencias Python..."
 sudo "${INSTALL_DIR}/venv/bin/pip" install --upgrade pip --quiet
 sudo "${INSTALL_DIR}/venv/bin/pip" install -r "${INSTALL_DIR}/requirements.txt" --quiet
 
-echo "[*] Creando comando ${BIN_NAME} en /usr/local/bin..."
-sudo tee "/usr/local/bin/${BIN_NAME}" > /dev/null <<EOF
+echo "[*] Creando comando ${BIN_NAME} en ${BIN_DIR}..."
+# Si quedó una copia vieja en /usr/local/bin de una instalación anterior, se borra
+# para que no quede un comando duplicado o desactualizado.
+sudo rm -f "/usr/local/bin/${BIN_NAME}"
+sudo tee "${BIN_DIR}/${BIN_NAME}" > /dev/null <<EOF
 #!/usr/bin/env bash
 exec "${INSTALL_DIR}/venv/bin/python3" "${INSTALL_DIR}/recon.py" "\$@"
 EOF
-sudo chmod +x "/usr/local/bin/${BIN_NAME}"
+sudo chmod +x "${BIN_DIR}/${BIN_NAME}"
 
 echo ""
 echo "[+] Instalación completa."
