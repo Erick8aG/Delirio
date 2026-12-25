@@ -1,4 +1,4 @@
-# domain-recon
+# Delirio
 
 Herramienta de reconocimiento para pentesting: combina OSINT pasivo (DNS, RDAP/WHOIS,
 subdominios vía crt.sh, robots.txt, Wayback Machine) con un escaneo activo de puertos
