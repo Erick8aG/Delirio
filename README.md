@@ -54,27 +54,6 @@ El instalador:
 - Instala las dependencias Python (`dnspython`, `requests`).
 - Crea el comando `domain-recon` en `/usr/local/bin`.
 
-## Uso
-
-```bash
-# Modo interactivo (te pregunta el dominio)
-domain-recon
-
-# Pasando el dominio directo
-domain-recon ejemplo.com
-
-# Recomendado: con sudo, para que el SYN scan (-sS) de nmap funcione correctamente
-sudo domain-recon ejemplo.com
-
-# Solo OSINT pasivo, sin tocar nmap
-domain-recon --no-nmap ejemplo.com
-
-# Guardar el JSON de respaldo en otra carpeta
-domain-recon -o ~/pentest/reportes ejemplo.com
-
-# Escanear más puertos (por defecto son los 1000 más comunes)
-sudo domain-recon --top-ports 5000 ejemplo.com
-```
 
 ## Qué hace
 
