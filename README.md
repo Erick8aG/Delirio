@@ -2,12 +2,11 @@
 
 Herramienta de reconocimiento para pentesting: combina OSINT pasivo (DNS, RDAP/WHOIS,
 subdominios vía crt.sh, robots.txt, Wayback Machine) con un escaneo activo de puertos
-mediante `nmap`, mostrando todo en pantalla con colores y ordenado de mayor a menor riesgo.
+mediante `nmap`, mostrando todo en pantalla con colores y ordenado de mayor a menor riesgo perro juas juas
 
-> ⚠️ **Uso autorizado únicamente.** Esta herramienta hace un escaneo de puertos (`nmap -sS`),
-> que es una técnica activa. Úsala solo contra dominios/activos para los que tengas
-> autorización explícita por escrito. El escaneo de puertos sin permiso puede ser ilegal
-> en la mayoría de los países.
+# Trabajo echo por mi perras es de mis primeras veces usando git y creando mierdas como estas busco hacerme la vida mas fácil al escanear jiji jaja
+# Tengo una igual para Windows pero me pedía instalar nmap para eso y el propósito es facilitar el scaneo xD
+
 
 ## Instalación en Kali Linux
 
