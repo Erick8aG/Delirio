@@ -10,11 +10,41 @@ mediante `nmap`, mostrando todo en pantalla con colores y ordenado de mayor a me
 
 ## Instalación en Kali Linux
 
+## Instalación en Kali Linux
+
 ```bash
-git clone https://github.com/<tu-usuario>/domain-recon.git
-cd domain-recon
+git clone https://github.com/Erick8aG/Delirio.git
+cd Delirio
 chmod +x install.sh
 ./install.sh
+```
+
+El instalador se encarga de:
+- Verificar e instalar `nmap`, `python3` y `python3-venv` si faltan.
+- Crear un entorno virtual aislado en `/opt/domain-recon`.
+- Instalar las dependencias de Python (`dnspython`, `requests`).
+- Dejar listo el comando `domain-recon` en `/usr/local/bin`.
+
+## Uso
+
+```bash
+# Modo interactivo (te pregunta el dominio)
+domain-recon
+
+# Pasando el dominio directamente
+domain-recon ejemplo.com
+
+# Recomendado: con sudo, para que el escaneo SYN (-sS) de nmap funcione bien
+sudo domain-recon ejemplo.com
+
+# Solo OSINT pasivo, sin tocar nmap
+domain-recon --no-nmap ejemplo.com
+
+# Guardar el JSON de respaldo en otra carpeta
+domain-recon -o ~/pentest/reportes ejemplo.com
+
+# Escanear más puertos (por defecto son los 1000 más comunes)
+sudo domain-recon --top-ports 5000 ejemplo.com
 ```
 
 El instalador:
