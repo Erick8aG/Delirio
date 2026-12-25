@@ -3,7 +3,7 @@
 domain-recon
 Herramienta de reconocimiento OSINT + escaneo de puertos para uso en pentesting autorizado.
 
-USO: solo contra dominios/activos para los que tienes autorización explícita.
+USO: solo contra dominios/activos para los que tienes autorización explícita. RECUERDA QUE SOMOS LOS BUENOS JAJAJAJA
 """
 
 import argparse
@@ -19,7 +19,7 @@ import requests
 
 TIMEOUT = 30
 
-# Mapa de severidad orientativo (puedes ajustarlo a tu metodología de pentest)
+# Puertos que yo conosco pero si tu sabes alguno ponlo sin poblema 
 RIESGO_PUERTOS = {
     21: 9,    # FTP
     23: 10,   # Telnet
@@ -105,6 +105,7 @@ def nmap_scan(dominio, top_ports=1000, timing="T3"):
         return "sin datos (nmap no está instalado; en Kali: sudo apt install nmap)"
 
     try:
+        # Me GUSTA SABER QUE HACEN LAS COSAS Y SI TE LO PONGO ES PARA QUE TU TAMBIEN APRENDAS 
         # -sS: escaneo SYN ("silencioso", no completa el handshake TCP)
         # -sV: detección de versión de servicio
         # -Tx: temporización
@@ -160,7 +161,8 @@ def nmap_scan(dominio, top_ports=1000, timing="T3"):
     if not hallazgos:
         return "sin datos (no se encontraron puertos abiertos)"
 
-    # Ordenar de más crítico a menos crítico
+    # ESTA PARTE TE AYUDARA A SABER EL ESTADO DE CRITICO DEL MAS ALTO AL MAS BAJO XD
+    
     hallazgos.sort(key=lambda h: h["severidad"], reverse=True)
     return hallazgos
 
@@ -338,3 +340,23 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+  
+  # ^\___/^
+ # /  o o  \
+# (    "    )____
+#  \  ___  /     \
+#   \/   \/       |
+#    |         |  |
+#    (_____)___/  |
+#          |      |
+#          |______|
+#           ||  ||
+#          (__)(__)
+           # ~ Delirio ~
+    # by Erick8aG 🐉
